@@ -18,11 +18,9 @@ import java.util.List;
 @RequestMapping("/loans")
 public class LoanController {
     private final LoanService loanService;
-    private final LoanRepository loanRepository;
 
-    public LoanController(LoanService loanService, LoanRepository loanRepository){
+    public LoanController(LoanService loanService){
         this.loanService = loanService;
-        this.loanRepository = loanRepository;
     }
 
     @GetMapping("/{id}")

@@ -45,6 +45,7 @@ public class LoanService {
     public LoanResponse cancelLoan(Long id){
         var loan = loanRepository.findById(id).orElseThrow(() -> new LoanNotFoundException(id));
         loan.cancel();
+        // var cancelledLoan = loanRepository.save(loan);
         return LoanResponse.from(loan);
     }
 }

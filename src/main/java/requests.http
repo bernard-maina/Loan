@@ -1,6 +1,6 @@
 ###
 # curl -v http://localhost:8080/loans/42
-GET http://localhost:8080/loans/1
+GET http://localhost:8080/loans/3
 ###
 # curl -v http://localhost:8080/loans/999
 GET http://localhost:8080/loans/999
@@ -22,7 +22,7 @@ GET http://localhost:8080/loans?status=active
 POST http://localhost:8080/loans
 Content-Type: application/json
 
-{"amount": 30000, "currency": "KES", "termMonths": 6}
+{"amount": 40000, "currency": "KES", "termMonths": 6}
 
 ### B: missing closing brace
 POST http://localhost:8080/loans
@@ -42,7 +42,7 @@ Content-Type: application/json
 
 {"currency": "KES", "termMonths": 6}
 ### 1
-POST http://localhost:8080/loans/2/cancellation
+POST http://localhost:8080/loans/3/cancellation
 
 ### 2 (same again)
 POST http://localhost:8080/loans/42/cancellation
