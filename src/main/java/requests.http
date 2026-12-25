@@ -1,0 +1,54 @@
+###
+# curl -v http://localhost:8080/loans/42
+GET http://localhost:8080/loans/1
+###
+# curl -v http://localhost:8080/loans/999
+GET http://localhost:8080/loans/999
+###
+#curl -v http://localhost:8080/loans/abc
+GET http://localhost:8080/loans/abc
+###
+GET http://localhost:8080/loans
+###
+GET http://localhost:8080/loans?status=ACTIVE
+###
+GET http://localhost:8080/loans?status=WRITTEN_OFF
+###
+GET http://localhost:8080/loans?status=BANANA
+###
+GET http://localhost:8080/loans?status=active
+
+### A: valid
+POST http://localhost:8080/loans
+Content-Type: application/json
+
+{"amount": 30000, "currency": "KES", "termMonths": 6}
+
+### B: missing closing brace
+POST http://localhost:8080/loans
+Content-Type: application/json
+
+{"amount": 20000, "currency": "KES", "termMonths": 6
+
+### C: wrong Content-Type
+POST http://localhost:8080/loans
+Content-Type: text/plain
+
+{"amount": 20000, "currency": "KES", "termMonths": 6}
+
+### D: no amount
+POST http://localhost:8080/loans
+Content-Type: application/json
+
+{"currency": "KES", "termMonths": 6}
+### 1
+POST http://localhost:8080/loans/2/cancellation
+
+### 2 (same again)
+POST http://localhost:8080/loans/42/cancellation
+
+### 3
+POST http://localhost:8080/loans/999/cancellation
+
+### 4
+PATCH http://localhost:8080/loans/42
