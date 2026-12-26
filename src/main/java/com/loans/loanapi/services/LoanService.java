@@ -5,6 +5,7 @@ import com.loans.loanapi.dto.LoanResponse;
 import com.loans.loanapi.entities.Loan;
 import com.loans.loanapi.enums.LoanStatus;
 import com.loans.loanapi.exceptions.LoanNotFoundException;
+import com.loans.loanapi.exceptions.LoanNotPendingException;
 import com.loans.loanapi.repositories.LoanRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -42,10 +43,19 @@ public class LoanService {
     }
 
     @Transactional
+    public LoanResponse approveLoan(Long id) {
+        var loan = loanRepository.findById(id)
+                .orElseThrow(() -> new LoanNotFoundException(id));
+        if (!loan.activate()) {
+            throw new LoanNotPendingException(id);
+        }
+        return LoanResponse.from(loan);
+    }
+
+    @Transactional
     public LoanResponse cancelLoan(Long id){
         var loan = loanRepository.findById(id).orElseThrow(() -> new LoanNotFoundException(id));
         loan.cancel();
-        // var cancelledLoan = loanRepository.save(loan);
         return LoanResponse.from(loan);
     }
 }

@@ -42,10 +42,18 @@ public class Loan {
         }
         status = LoanStatus.CANCELLED;
     }
+    public boolean activate() {
+        if (this.status != LoanStatus.PENDING) {
+            return false;
+        }
+        this.status = LoanStatus.ACTIVE;
+        return true;
+    }
     public Long getId() {return id;}
     public BigDecimal getAmount() {return amount;}
     public String getCurrency() {return currency;}
     public Integer getTermMonths() {return termMonths;}
     public LoanStatus getStatus() {return status;}
+
     public OffsetDateTime getCreatedAt() {return createdAt;}
 }
