@@ -32,7 +32,7 @@ public class Loan {
     protected Loan(){}
     public Loan(BigDecimal amount, String currency, Integer termMonths) {
         this.amount = amount;
-        this.currency = "KES";
+        this.currency = currency;
         this.termMonths = termMonths;
         this.status = LoanStatus.PENDING;
     }
@@ -44,7 +44,7 @@ public class Loan {
     }
     public boolean activate() {
         if (this.status != LoanStatus.PENDING) {
-            return false;
+            throw new LoanNotPendingException(id);
         }
         this.status = LoanStatus.ACTIVE;
         return true;
@@ -53,7 +53,6 @@ public class Loan {
     public BigDecimal getAmount() {return amount;}
     public String getCurrency() {return currency;}
     public Integer getTermMonths() {return termMonths;}
-    public LoanStatus getStatus() {return status;}
-
+    public LoanStatus getStatus() {return status;} 
     public OffsetDateTime getCreatedAt() {return createdAt;}
 }

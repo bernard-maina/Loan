@@ -62,3 +62,38 @@ GET http://localhost:8080/repayments
 ###
 POST http://localhost:8080/loans/1/approval
 
+### E: null amount (@NotNull violation)
+POST http://localhost:8080/loans
+Content-Type: application/json
+
+{"amount": null, "currency": "KES", "termMonths": 6}
+
+### F: negative amount (@Positive violation)
+POST http://localhost:8080/loans
+Content-Type: application/json
+
+{"amount": -20000, "currency": "KES", "termMonths": 6}
+
+### G: blank currency (@NotBlank violation)
+POST http://localhost:8080/loans
+Content-Type: application/json
+
+{"amount": 20000, "currency": "   ", "termMonths": 6}
+
+### H: invalid currency length (@Size violation)
+POST http://localhost:8080/loans
+Content-Type: application/json
+
+{"amount": 20000, "currency": "KE", "termMonths": 6}
+
+### I: zero termMonths (@Positive violation)
+POST http://localhost:8080/loans
+Content-Type: application/json
+
+{"amount": 20000, "currency": "KES", "termMonths": 0}
+
+### J: valid request
+POST http://localhost:8080/loans
+Content-Type: application/json
+
+{"amount": 20000, "currency": "KES", "termMonths": 12}

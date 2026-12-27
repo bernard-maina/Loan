@@ -6,9 +6,9 @@ import com.loans.loanapi.dto.LoanResponse;
 import com.loans.loanapi.enums.LoanStatus;
 import com.loans.loanapi.exceptions.LoanNotFoundException;
 import com.loans.loanapi.exceptions.LoanNotPendingException;
-import com.loans.loanapi.repositories.LoanRepository;
 import com.loans.loanapi.services.LoanService;
 import com.loans.loanapi.services.RepaymentService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -39,7 +39,7 @@ public class LoanController {
 
     @PostMapping("/{id}/approval")
     public LoanResponse approveLoan(@PathVariable Long id){
-        return loanService.getLoan(id);
+        return loanService.approveLoan(id);
     }
 
     @GetMapping
@@ -48,7 +48,7 @@ public class LoanController {
     }
 
     @PostMapping
-    public ResponseEntity<LoanResponse> createLoan(@RequestBody CreateLoanRequest request){
+    public ResponseEntity<LoanResponse> createLoan(@Valid @RequestBody CreateLoanRequest request){
         var newLoan = loanService.createLoan(request);
         return ResponseEntity
                 .created(URI.create("/loans/" + newLoan.id()))
