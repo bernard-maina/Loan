@@ -13,7 +13,7 @@ public class Repayment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.EAGER, optional = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "loan_id", nullable = false)
     private Loan loan;
 
@@ -29,6 +29,11 @@ public class Repayment {
     private OffsetDateTime createdAt;
 
     protected Repayment(){}
+
+    public Repayment(Loan loan, BigDecimal amount){
+        this.loan = loan;
+        this.amount = amount;
+    }
 
     public Long getId() {return id;}
     public Loan getLoan() {return loan;}

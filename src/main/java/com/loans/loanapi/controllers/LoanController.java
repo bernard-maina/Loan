@@ -1,6 +1,7 @@
 package com.loans.loanapi.controllers;
 
 import com.loans.loanapi.dto.CreateLoanRequest;
+import com.loans.loanapi.dto.CreateRepaymentRequest;
 import com.loans.loanapi.dto.LoanRepaymentResponse;
 import com.loans.loanapi.dto.LoanResponse;
 import com.loans.loanapi.enums.LoanStatus;
@@ -37,6 +38,17 @@ public class LoanController {
         return repaymentService.getLoanRepayments(id);
     }
 
+    @PostMapping("/{id}/repayments")
+    public ResponseEntity<LoanRepaymentResponse> repay(
+            @PathVariable Long id,
+            @Valid @RequestBody CreateRepaymentRequest request
+    ) {
+        var repayment = repaymentService.repay(id, request);
+        return ResponseEntity
+                .created(URI.create("/loans/" + id + "/"+ "repayments" + "/" + repayment.id()))
+                .body(repayment);
+    }
+
     @PostMapping("/{id}/approval")
     public LoanResponse approveLoan(@PathVariable Long id){
         return loanService.approveLoan(id);
@@ -57,14 +69,6 @@ public class LoanController {
 
     @PostMapping("/{id}/cancellation")
     public ResponseEntity<LoanResponse> cancelLoan(@PathVariable long id) {
-        try {
-            return ResponseEntity.ok(loanService.cancelLoan(id));
-
-        } catch (LoanNotFoundException e) {
-            return ResponseEntity.notFound().build();
-
-        } catch (LoanNotPendingException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).build();
-        }
+        return ResponseEntity.ok(loanService.cancelLoan(id));
     }
 }

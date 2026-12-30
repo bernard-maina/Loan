@@ -1,8 +1,10 @@
 package com.loans.loanapi.services;
 
 import com.loans.loanapi.dto.CreateLoanRequest;
+import com.loans.loanapi.dto.LoanRepaymentResponse;
 import com.loans.loanapi.dto.LoanResponse;
 import com.loans.loanapi.entities.Loan;
+import com.loans.loanapi.entities.Repayment;
 import com.loans.loanapi.enums.LoanStatus;
 import com.loans.loanapi.exceptions.LoanNotFoundException;
 import com.loans.loanapi.exceptions.LoanNotPendingException;
@@ -10,6 +12,7 @@ import com.loans.loanapi.repositories.LoanRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -46,9 +49,7 @@ public class LoanService {
     public LoanResponse approveLoan(Long id) {
         var loan = loanRepository.findById(id)
                 .orElseThrow(() -> new LoanNotFoundException(id));
-        if (!loan.activate()) {
-            throw new LoanNotPendingException(id);
-        }
+        loan.activate();
         return LoanResponse.from(loan);
     }
 
@@ -58,4 +59,5 @@ public class LoanService {
         loan.cancel();
         return LoanResponse.from(loan);
     }
+
 }

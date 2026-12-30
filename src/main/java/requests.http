@@ -97,3 +97,68 @@ POST http://localhost:8080/loans
 Content-Type: application/json
 
 {"amount": 20000, "currency": "KES", "termMonths": 12}
+
+
+###
+POST http://localhost:8080/loans
+Content-Type: application/json
+
+{"amount": 20000, "currency": "USD", "termMonths": 6}
+###
+POST http://localhost:8080/loans
+Content-Type: application/json
+
+{"amount": 100.555, "currency": "KES", "termMonths": 6}
+###
+POST http://localhost:8080/loans
+Content-Type: application/json
+
+{"amount": 20000, "currency": "KES", "termMonths": 400}
+
+###
+GET http://localhost:8080/loans/1/topUpLoan?amount=200.00
+
+###
+POST http://localhost:8080/loans/1/repayments
+Content-Type: application/json
+
+{"amount": 9200 }
+
+### 1: 400 malformed-request
+POST http://localhost:8080/loans
+Content-Type: application/json
+
+{"amount": 20000
+
+### 2: 400 validation-failed, two errors
+POST http://localhost:8080/loans
+Content-Type: application/json
+
+{"amount": -5, "currency": "KES", "termMonths": 400}
+
+### 3: 400 invalid-parameter
+GET http://localhost:8080/loans/abc
+
+### 4: 404
+GET http://localhost:8080/loans/999
+
+### 5: 409 loan-not-pending
+POST http://localhost:8080/loans/1/cancellation
+
+### 6: 409 loan-not-active
+POST http://localhost:8080/loans/2/repayments
+Content-Type: application/json
+
+{"amount": 100}
+
+### 7: 422
+POST http://localhost:8080/loans/1/repayments
+Content-Type: application/json
+
+{"amount": 999999}
+
+### 8: 405, must still have the Allow header
+PATCH http://localhost:8080/loans/1
+
+
+

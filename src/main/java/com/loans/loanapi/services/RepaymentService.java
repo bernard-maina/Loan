@@ -1,6 +1,8 @@
 package com.loans.loanapi.services;
 
+import com.loans.loanapi.dto.CreateRepaymentRequest;
 import com.loans.loanapi.dto.LoanRepaymentResponse;
+import com.loans.loanapi.entities.Repayment;
 import com.loans.loanapi.exceptions.LoanNotFoundException;
 import com.loans.loanapi.repositories.LoanRepository;
 import com.loans.loanapi.repositories.RepaymentRepository;
@@ -36,4 +38,14 @@ public class RepaymentService {
                 .map(LoanRepaymentResponse::from)
                 .toList();
     }
+
+    @Transactional(rollbackFor = Exception.class)
+    public LoanRepaymentResponse repay(Long id, CreateRepaymentRequest repaymentRequest){
+            var loan = loanRepository.findById(id)
+                    .orElseThrow(() -> new LoanNotFoundException(id));
+            loan.repay(repaymentRequest.amount());
+            var repayment = repaymentRepository.save(new Repayment(loan, repaymentRequest.amount()));
+            return LoanRepaymentResponse.from(repayment);
+    }
+
 }
