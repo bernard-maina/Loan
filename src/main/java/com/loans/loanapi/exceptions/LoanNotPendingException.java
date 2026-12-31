@@ -5,7 +5,7 @@ import java.util.Objects;
 public class LoanNotPendingException extends RuntimeException{
     private final Long loanId;
     public LoanNotPendingException(Long loanId) {
-        super("Loan " + Objects.requireNonNull(loanId) + " is not PENDING");
+        super("Loan " + loanId + " is not PENDING");
         this.loanId = loanId;
     }
 

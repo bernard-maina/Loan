@@ -39,6 +39,8 @@ public class Loan {
             updatable = false
     )
     private OffsetDateTime createdAt;
+    @Column(name = "approved_at", nullable = true)
+    private OffsetDateTime approvedAt;
     protected Loan(){}
     public Loan(BigDecimal amount, String currency, Integer termMonths) {
         this.amount = Objects.requireNonNull(amount, "Loan amount cannot be null");
@@ -69,6 +71,7 @@ public class Loan {
             throw new LoanNotPendingException(id);
         }
         this.status = LoanStatus.ACTIVE;
+        this.approvedAt = OffsetDateTime.now();
     }
 
     public void repay(BigDecimal repaymentAmount){
@@ -97,5 +100,5 @@ public class Loan {
     public Integer getTermMonths() {return termMonths;}
     public LoanStatus getStatus() {return status;} 
     public OffsetDateTime getCreatedAt() {return createdAt;}
-
+    public OffsetDateTime getApprovedAt() {return approvedAt;}
 }

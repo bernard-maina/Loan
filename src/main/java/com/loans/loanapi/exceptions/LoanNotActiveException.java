@@ -6,7 +6,7 @@ public class LoanNotActiveException extends RuntimeException {
     private final Long loanId;
 
     public LoanNotActiveException(Long loanId) {
-        super("Loan " + Objects.requireNonNull(loanId) + " is not ACTIVE");
+        super("Loan " +loanId + " is not ACTIVE");
         this.loanId = loanId;
     }
 

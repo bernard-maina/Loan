@@ -60,7 +60,7 @@ GET http://localhost:8080/loans/1/repayments
 GET http://localhost:8080/repayments
 
 ###
-POST http://localhost:8080/loans/1/approval
+POST http://localhost:8080/loans/2/approval
 
 ### E: null amount (@NotNull violation)
 POST http://localhost:8080/loans
