@@ -9,11 +9,14 @@ import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class LoanTest {
+    private void activeLoanHelper(Loan loan){
+        loan.activate();
+    }
+
     @Test
     void a_new_loan_keeps_the_currency_it_was_given(){
         Loan loan = new Loan(
@@ -22,7 +25,6 @@ class LoanTest {
                 12
         );
         assertThat(loan.getCurrency()).isEqualTo("USD");
-        // Used a value different from the likely default or hardcoded value (USD) to prove that your constructor actually respects the input it receives.
     }
 
     @Test
@@ -32,7 +34,7 @@ class LoanTest {
                 "KES",
                 12
         );
-        loan.activate();
+        activeLoanHelper(loan);
         assertThat(loan.getStatus()).isEqualTo(LoanStatus.ACTIVE);
         assertThat(loan.getApprovedAt()).isNotNull();
     }
@@ -44,7 +46,7 @@ class LoanTest {
                 "KES",
                 12
         );
-        loan.activate();
+        activeLoanHelper(loan);
         loan.repay(new BigDecimal("5000.00"));
         assertThat(loan.getOutstandingBalance()).isEqualByComparingTo("15000");
     }
@@ -57,9 +59,10 @@ class LoanTest {
                 12
         );
 
-        loan.activate();
+        activeLoanHelper(loan);
         loan.repay(new BigDecimal("20000"));
         assertThat(loan.getStatus()).isEqualTo(LoanStatus.CLOSED);
+        assertThat(loan.getOutstandingBalance()).isEqualByComparingTo("0");
     }
 
     @Test
@@ -69,8 +72,13 @@ class LoanTest {
                 "KES",
                 12
         );
-        loan.activate();
-        assertThatThrownBy(() -> loan.repay(new BigDecimal("25000.00"))).isInstanceOf(RepaymentExceedsOutstandingBalanceException.class);
+        activeLoanHelper(loan);
+        var ex = catchThrowableOfType(
+                RepaymentExceedsOutstandingBalanceException.class,
+                () -> loan.repay(new BigDecimal("25000.00")));
+        assertThat(ex).isNotNull();
+        assertThat(ex.getAmount()).isEqualByComparingTo("25000");
+        assertThat(ex.getBalance()).isEqualByComparingTo("20000");
         assertThat(loan.getOutstandingBalance()).isEqualByComparingTo("20000");
     }
 

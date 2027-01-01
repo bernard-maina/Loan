@@ -1,7 +1,5 @@
 package com.loans.loanapi.exceptions;
 
-import java.util.Objects;
-
 public class LoanNotActiveException extends RuntimeException {
     private final Long loanId;
 
