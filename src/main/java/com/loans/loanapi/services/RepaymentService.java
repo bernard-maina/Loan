@@ -47,5 +47,4 @@ public class RepaymentService {
             var repayment = repaymentRepository.save(new Repayment(loan, repaymentRequest.amount()));
             return LoanRepaymentResponse.from(repayment);
     }
-
 }

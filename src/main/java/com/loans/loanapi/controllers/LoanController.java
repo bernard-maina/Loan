@@ -5,12 +5,9 @@ import com.loans.loanapi.dto.CreateRepaymentRequest;
 import com.loans.loanapi.dto.LoanRepaymentResponse;
 import com.loans.loanapi.dto.LoanResponse;
 import com.loans.loanapi.enums.LoanStatus;
-import com.loans.loanapi.exceptions.LoanNotFoundException;
-import com.loans.loanapi.exceptions.LoanNotPendingException;
 import com.loans.loanapi.services.LoanService;
 import com.loans.loanapi.services.RepaymentService;
 import jakarta.validation.Valid;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
